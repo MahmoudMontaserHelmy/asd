@@ -45,7 +45,6 @@
     padding-bottom: 96px;
   }
 
-  /* Header */
   .menu-header {
     position: relative;
     text-align: center;
@@ -98,7 +97,6 @@
     color: #D7E5E1;
   }
 
-  /* Search Bar */
   .search-wrap {
     padding: 12px 16px 6px;
     background: var(--bg);
@@ -134,7 +132,6 @@
     pointer-events: none;
   }
 
-  /* Sticky Category Carousel Strip */
   .categories-sticky {
     position: sticky;
     top: 0;
@@ -193,7 +190,6 @@
     font-weight: 600;
   }
 
-  /* Products Grid */
   .products-area {
     padding: 16px 14px;
   }
@@ -225,7 +221,6 @@
     }
   }
 
-  /* Compact Product Card */
   .product-card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -321,7 +316,6 @@
     font-weight: 700;
   }
 
-  /* Add / Qty Controls */
   .add-btn {
     border: none;
     background: var(--primary);
@@ -379,7 +373,6 @@
     display: none;
   }
 
-  /* Floating Cart Bar */
   .cart-bar {
     position: fixed;
     bottom: 14px;
@@ -434,7 +427,6 @@
     border-radius: 999px;
   }
 
-  /* Cart Drawer / Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -549,7 +541,6 @@
     color: var(--secondary);
   }
 
-  /* Customer Form */
   .form-card {
     background: #fff;
     border: 1px solid var(--line);
@@ -664,7 +655,6 @@
   </main>
 </div>
 
-<!-- Floating Cart Bar -->
 <div class="cart-bar" id="cartBar">
   <div class="cart-bar-info">
     <span class="cart-badge-count" id="cartCount">0</span>
@@ -673,7 +663,6 @@
   <span class="cart-bar-cta">عرض السلة وإرسال الطلب ←</span>
 </div>
 
-<!-- Cart & Checkout Modal -->
 <div class="modal-backdrop" id="cartModal">
   <div class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-header">
@@ -725,7 +714,11 @@
 </div>
 
 <script>
+// رابط تبويب الأصناف والأقسام المنشور كـ CSV
 const SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vScwSdiI-3SR-fw5_ISz0XsLffEWDOYIAEfRUem8tozk3MQ72keCcXK-fAXZ0eE-hlQscAPEWwJsIxv/pub?output=csv";
+
+// ضع هنا رابط تبويب الإعدادات والألوان (settings) المنشور كـ CSV عند تجهيزه
+const SHEETS_SETTINGS_CSV_URL = "";
 
 const FALLBACK_DATA = {
   settings: {
@@ -863,6 +856,32 @@ function parseCsvRows(csvText) {
 function slugifyId(str, fallback) {
   const s = (str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return s || fallback;
+}
+
+function csvToSettings(csvText, currentSettings) {
+  const rows = parseCsvRows(csvText);
+  if (rows.length < 2) return currentSettings;
+
+  const next = {
+    ...currentSettings,
+    colors: { ...(currentSettings.colors || {}) }
+  };
+
+  const headers = rows[0].map(h => h.toLowerCase().trim());
+  const startRow = (headers[0] === 'key' || headers[1] === 'value') ? 1 : 0;
+
+  for (let r = startRow; r < rows.length; r++) {
+    const key = (rows[r][0] || '').trim();
+    const val = (rows[r][1] || '').trim();
+    if (!key) continue;
+
+    if (key in next.colors) {
+      next.colors[key] = val;
+    } else if (key in next) {
+      next[key] = val;
+    }
+  }
+  return next;
 }
 
 function csvToCategories(csvText) {
@@ -1219,7 +1238,6 @@ sendWhatsappBtn.addEventListener('click', () => {
 async function loadMenuSource() {
   initOrderMode();
 
-  // تحميل الإعدادات والبيانات الاحتياطية من menu.json أولاً إن وجد
   try {
     const jsonRes = await fetch(`./menu.json?v=${Date.now()}`, { cache: 'no-store' });
     if (jsonRes.ok) {
@@ -1242,7 +1260,19 @@ async function loadMenuSource() {
     console.warn('menu.json not used/available:', err);
   }
 
-  // قراءة الأصناف والأقسام مباشرة من رابط Google Sheets CSV
+  if (SHEETS_SETTINGS_CSV_URL) {
+    try {
+      const sep = SHEETS_SETTINGS_CSV_URL.includes('?') ? '&' : '?';
+      const setRes = await fetch(`${SHEETS_SETTINGS_CSV_URL}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+      if (setRes.ok) {
+        const setCsv = await setRes.text();
+        APP_SETTINGS = csvToSettings(setCsv, APP_SETTINGS);
+      }
+    } catch (err) {
+      console.warn('Settings CSV fallback:', err);
+    }
+  }
+
   if (SHEETS_CSV_URL) {
     try {
       const sep = SHEETS_CSV_URL.includes('?') ? '&' : '?';
