@@ -42,14 +42,14 @@
     min-height: 100vh;
     background: var(--bg);
     box-shadow: 0 12px 40px rgba(21, 51, 44, 0.10);
-    padding-bottom: 96px;
+    padding-bottom: 84px;
   }
 
   /* Header */
   .menu-header {
     position: relative;
     text-align: center;
-    padding: 22px 18px 22px;
+    padding: 20px 18px 22px;
     color: #fff;
     background:
       radial-gradient(circle at 14% 12%, rgba(224, 90, 54, 0.34), transparent 46%),
@@ -62,8 +62,50 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(229, 154, 69, 0.16);
+    border: 1px solid rgba(229, 154, 69, 0.4);
+    color: var(--gold);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  .header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--wa);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+
+  .header-wa-btn:hover {
+    background: var(--wa-deep);
+    transform: translateY(-1px);
   }
 
   .lang-switcher {
@@ -91,20 +133,6 @@
   .lang-btn.is-active {
     background: var(--gold);
     color: #122B25;
-  }
-
-  .header-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 14px;
-    border-radius: 999px;
-    background: rgba(229, 154, 69, 0.16);
-    border: 1px solid rgba(229, 154, 69, 0.4);
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
   }
 
   .brand-identity {
@@ -369,7 +397,6 @@
     line-height: 1.35;
   }
 
-  /* Sizes selector */
   .sizes-row {
     display: flex;
     flex-wrap: wrap;
@@ -474,28 +501,25 @@
     display: none;
   }
 
+  /* Fixed bottom cart bar */
   .cart-bar {
     position: fixed;
-    bottom: 14px;
+    bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: calc(100% - 24px);
-    max-width: 920px;
+    width: 100%;
+    max-width: 960px;
     background: var(--secondary);
     color: #fff;
-    border-radius: 16px;
+    border-radius: 16px 16px 0 0;
     padding: 12px 16px;
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 12px 32px rgba(18, 43, 37, 0.35);
+    box-shadow: 0 -8px 24px rgba(18, 43, 37, 0.24);
     z-index: 60;
     cursor: pointer;
-    border: 1px solid rgba(229, 154, 69, 0.45);
-  }
-
-  .cart-bar.is-visible {
-    display: flex;
+    border-top: 1px solid rgba(229, 154, 69, 0.45);
   }
 
   .cart-bar-info {
@@ -744,9 +768,15 @@
   <header class="menu-header">
     <div class="header-top-bar">
       <div class="header-badge" id="headerBadge">✦ قائمة الطعام الرقمية ✦</div>
-      <div class="lang-switcher" role="group" aria-label="Language switch">
-        <button type="button" class="lang-btn is-active" id="langBtnAr" onclick="setLanguage('ar')">ع</button>
-        <button type="button" class="lang-btn" id="langBtnEn" onclick="setLanguage('en')">E</button>
+      <div class="header-actions">
+        <a class="header-wa-btn" id="headerWaBtn" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer">
+          <span>💬</span>
+          <span id="headerWaText">واتساب</span>
+        </a>
+        <div class="lang-switcher" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" id="langBtnAr" onclick="setLanguage('ar')">ع</button>
+          <button type="button" class="lang-btn" id="langBtnEn" onclick="setLanguage('en')">E</button>
+        </div>
       </div>
     </div>
 
@@ -854,6 +884,8 @@ const UI_TEXT = {
   ar: {
     dir: "rtl",
     lang: "ar",
+    headerWaLabel: "واتساب",
+    headerWaGreeting: (name) => `مرحباً ${name}، أود الاستفسار عن المنيو.`,
     searchPlaceholder: "ابحث عن صنف...",
     emptySearch: "لا توجد أصناف مطابقة لبحثك حالياً.",
     emptyMenu: "لا توجد أصناف مضافة حالياً.",
@@ -890,6 +922,8 @@ const UI_TEXT = {
   en: {
     dir: "ltr",
     lang: "en",
+    headerWaLabel: "WhatsApp",
+    headerWaGreeting: (name) => `Hello ${name}, I would like to ask about your menu.`,
     searchPlaceholder: "Search for an item...",
     emptySearch: "No matching items found.",
     emptyMenu: "No items available right now.",
@@ -928,6 +962,7 @@ const UI_TEXT = {
 const FALLBACK_DATA = {
   settings: {
     whatsapp: "201000000000",
+    whatsappHeaderUrl: "",
     logoUrl: "",
     defaultLang: "ar",
     restaurantNameAr: "منيو المطعم",
@@ -957,8 +992,8 @@ const TABLE_NAME = (urlParams.get('table') || urlParams.get('t') || '').trim();
 let APP_SETTINGS = { ...FALLBACK_DATA.settings, colors: { ...FALLBACK_DATA.settings.colors } };
 let MENU_DATA = [];
 let ITEMS_MAP = {};
-let cart = {}; // key: `${itemId}__${sizeKey}` -> qty
-let selectedSizeByItem = {}; // itemId -> sizeKey
+let cart = {};
+let selectedSizeByItem = {};
 let activeCatId = '';
 let currentLang = 'ar';
 
@@ -984,6 +1019,8 @@ const deliveryFields = document.getElementById('deliveryFields');
 const formCardTitle = document.getElementById('formCardTitle');
 const formError = document.getElementById('formError');
 const sendWhatsappBtn = document.getElementById('sendWhatsappBtn');
+const headerWaBtn = document.getElementById('headerWaBtn');
+const headerWaText = document.getElementById('headerWaText');
 
 function getCurrency() {
   return currentLang === 'en'
@@ -1007,6 +1044,16 @@ function getBadgeText() {
   return currentLang === 'en'
     ? (APP_SETTINGS.badgeEn || APP_SETTINGS.badgeAr || '✦ DIGITAL MENU ✦')
     : (APP_SETTINGS.badgeAr || '✦ قائمة الطعام الرقمية ✦');
+}
+
+function getHeaderWhatsappUrl() {
+  const customUrl = (APP_SETTINGS.whatsappHeaderUrl || '').trim();
+  if (customUrl) return customUrl;
+
+  const waPhone = (APP_SETTINGS.whatsapp || '201000000000').replace(/[^0-9]/g, '');
+  const t = UI_TEXT[currentLang] || UI_TEXT.ar;
+  const greeting = encodeURIComponent(t.headerWaGreeting(getRestaurantName()));
+  return `https://wa.me/${waPhone}?text=${greeting}`;
 }
 
 function getLocalizedLabel(arVal, enVal) {
@@ -1072,6 +1119,10 @@ function applySettings() {
     logoBox.classList.remove('is-visible');
     logoImg.removeAttribute('src');
   }
+
+  const t = UI_TEXT[currentLang] || UI_TEXT.ar;
+  headerWaText.textContent = t.headerWaLabel;
+  headerWaBtn.href = getHeaderWhatsappUrl();
 
   document.getElementById('headerBadge').textContent = getBadgeText();
   document.getElementById('restaurantTitle').textContent = getRestaurantName();
@@ -1519,10 +1570,7 @@ function updateCartUI() {
   cartTotalBarEl.textContent = `${total} ${cur}`;
   modalTotalEl.textContent = `${total} ${cur}`;
 
-  if (count > 0) {
-    cartBar.classList.add('is-visible');
-  } else {
-    cartBar.classList.remove('is-visible');
+  if (count === 0) {
     cartModal.classList.remove('is-open');
   }
 
@@ -1609,6 +1657,8 @@ searchInput.addEventListener('input', () => {
 });
 
 cartBar.addEventListener('click', () => {
+  const { count } = getCartTotals();
+  if (count === 0) return;
   formError.style.display = 'none';
   cartModal.classList.add('is-open');
 });
@@ -1684,7 +1734,6 @@ sendWhatsappBtn.addEventListener('click', () => {
   const waUrl = `https://wa.me/${waPhone}?text=${msg}`;
   window.open(waUrl, '_blank');
 
-  // تصفير السلة والعودة للمنيو فوراً بعد إرسال الطلب
   clearCartStorage();
   document.getElementById('orderNotes').value = '';
   cartModal.classList.remove('is-open');
