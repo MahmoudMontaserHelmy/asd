@@ -245,13 +245,21 @@
   .product-thumb {
     position: relative;
     width: 100%;
-    height: 108px;
+    height: 124px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 38px;
     background: linear-gradient(135deg, #F8ECE3 0%, #EFE2D4 100%);
     border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .product-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .product-cat-tag {
@@ -264,6 +272,7 @@
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 999px;
+    z-index: 2;
   }
 
   .product-body {
@@ -633,9 +642,9 @@
 
 <div class="menu-wrapper">
   <header class="menu-header">
-    <div class="header-badge">✦ قائمة الطعام الرقمية ✦</div>
-    <h1>منيو المطعم</h1>
-    <p>اختر أصنافك وأرسل طلبك مباشرة عبر واتساب</p>
+    <div class="header-badge" id="headerBadge">✦ قائمة الطعام الرقمية ✦</div>
+    <h1 id="restaurantTitle">منيو المطعم</h1>
+    <p id="restaurantSubtitle">اختر أصنافك وأرسل طلبك مباشرة عبر واتساب</p>
     <div class="table-banner" id="tableBanner"></div>
   </header>
 
@@ -683,10 +692,8 @@
       <div class="form-card" id="orderFormCard">
         <div class="form-title" id="formCardTitle">بيانات الطلب</div>
 
-        <!-- يظهر فقط عند المسح من QR الطاولة -->
         <div class="table-info-pill" id="tableInfoBox" style="display:none;"></div>
 
-        <!-- يظهر إجبارياً في حالة الدليفري / بدون QR طاولة -->
         <div id="deliveryFields">
           <div class="field-group">
             <label for="custName">الاسم بالكامل <span>*</span></label>
@@ -718,262 +725,47 @@
 </div>
 
 <script>
-// ==========================================
-// إعداد رقم واتساب المطعم (اكتب الرقم بصيغة دولية بدون +)
-// ==========================================
-const RESTAURANT_WHATSAPP = "201000000000";
+const SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vScwSdiI-3SR-fw5_ISz0XsLffEWDOYIAEfRUem8tozk3MQ72keCcXK-fAXZ0eE-hlQscAPEWwJsIxv/pub?output=csv";
 
-// قراءة اسم/رقم الطاولة من رابط الـ QR مثل: ?table=5 أو ?table=T4 أو ?t=12
+const FALLBACK_DATA = {
+  settings: {
+    whatsapp: "201000000000",
+    restaurantNameAr: "منيو المطعم",
+    restaurantSubtitleAr: "اختر أصنافك وأرسل طلبك مباشرة عبر واتساب",
+    badgeAr: "✦ قائمة الطعام الرقمية ✦",
+    currencyAr: "ج.م",
+    colors: {
+      primary: "#E05A36",
+      primaryDeep: "#C04221",
+      secondary: "#15332C",
+      bg: "#FBF8F3",
+      card: "#FFFFFF",
+      strip: "#F8ECE3",
+      wa: "#1E9E52"
+    }
+  },
+  categories: [
+    {
+      id: 'burgers',
+      ar: 'البرجر',
+      en: 'Burgers',
+      icon: '🍔',
+      items: [
+        { id: 'brg1', ar: 'كلاسيك بيف برجر', en: 'Classic Beef Burger', price: 115, img: '' },
+        { id: 'brg2', ar: 'تشيز برجر مزدوج', en: 'Double Cheeseburger', price: 155, img: '' }
+      ]
+    }
+  ]
+};
+
 const urlParams = new URLSearchParams(window.location.search);
 const TABLE_NAME = (urlParams.get('table') || urlParams.get('t') || '').trim();
 
-const MENU_DATA = [
-  {
-    id: 'appetizers',
-    ar: 'المقبلات',
-    en: 'Appetizers',
-    icon: '🥟',
-    items: [
-      { id: 'app1', ar: 'سمبوسة لحمة', en: 'Meat Sambousek', price: 65 },
-      { id: 'app2', ar: 'سمبوسة جبنة', en: 'Cheese Sambousek', price: 60 },
-      { id: 'app3', ar: 'أصابع موتزاريلا مقرمشة', en: 'Crispy Mozzarella Sticks', price: 75 },
-      { id: 'app4', ar: 'بطاطس ودجز بالبهارات', en: 'Spiced Potato Wedges', price: 55 },
-      { id: 'app5', ar: 'حمص بالطحينة وزيت الزيتون', en: 'Hummus with Tahini & Olive Oil', price: 50 },
-      { id: 'app6', ar: 'بابا غنوج مدخن', en: 'Smoked Baba Ganoush', price: 50 },
-      { id: 'app7', ar: 'ورق عنب بدبس الرمان', en: 'Stuffed Vine Leaves with Pomegranate Molasses', price: 70 },
-      { id: 'app8', ar: 'كبيبة شامية مقلية', en: 'Fried Syrian Kibbeh', price: 80 },
-      { id: 'app9', ar: 'أجنحة دجاج باربيكيو', en: 'BBQ Chicken Wings', price: 95 },
-      { id: 'app10', ar: 'حلقات بصل مقرمشة', en: 'Crispy Onion Rings', price: 55 }
-    ]
-  },
-  {
-    id: 'soups',
-    ar: 'الشوربات',
-    en: 'Soups',
-    icon: '🍲',
-    items: [
-      { id: 'sup1', ar: 'شوربة عدس بالكمون', en: 'Lentil Soup with Cumin', price: 45 },
-      { id: 'sup2', ar: 'شوربة كريمة الدجاج', en: 'Cream of Chicken Soup', price: 65 },
-      { id: 'sup3', ar: 'شوربة سي فود', en: 'Seafood Soup', price: 95 },
-      { id: 'sup4', ar: 'شوربة لسان عصفور', en: 'Orzo Soup', price: 40 },
-      { id: 'sup5', ar: 'شوربة كريمة المشروم', en: 'Cream of Mushroom Soup', price: 65 },
-      { id: 'sup6', ar: 'شوربة خضار طازجة', en: 'Fresh Vegetable Soup', price: 45 },
-      { id: 'sup7', ar: 'شوربة طماطم بالريحان', en: 'Tomato Basil Soup', price: 50 },
-      { id: 'sup8', ar: 'شوربة بصل فرنسية', en: 'French Onion Soup', price: 55 },
-      { id: 'sup9', ar: 'شوربة ذرة حلوة بالدجاج', en: 'Sweet Corn Chicken Soup', price: 60 },
-      { id: 'sup10', ar: 'شوربة كوارع', en: 'Trotters Soup', price: 85 }
-    ]
-  },
-  {
-    id: 'salads',
-    ar: 'السلطات',
-    en: 'Salads',
-    icon: '🥗',
-    items: [
-      { id: 'sal1', ar: 'سلطة فتوش بالرمان', en: 'Fattoush Salad with Pomegranate', price: 60 },
-      { id: 'sal2', ar: 'سلطة تبولة لبنانية', en: 'Lebanese Tabbouleh Salad', price: 60 },
-      { id: 'sal3', ar: 'سلطة سيزر بالدجاج', en: 'Chicken Caesar Salad', price: 95 },
-      { id: 'sal4', ar: 'سلطة يونانية بالجبنة الفيتا', en: 'Greek Salad with Feta Cheese', price: 75 },
-      { id: 'sal5', ar: 'سلطة بلدي طازجة', en: 'Fresh Oriental Green Salad', price: 35 },
-      { id: 'sal6', ar: 'سلطة كول سلو', en: 'Coleslaw Salad', price: 40 },
-      { id: 'sal7', ar: 'سلطة طحينة', en: 'Tahini Salad', price: 35 },
-      { id: 'sal8', ar: 'سلطة باذنجان مشوي', en: 'Grilled Eggplant Salad', price: 45 },
-      { id: 'sal9', ar: 'سلطة جرجير بالمشروم والبارميزان', en: 'Rocket Salad with Mushroom & Parmesan', price: 75 },
-      { id: 'sal10', ar: 'سلطة تونة بالذرة الحلوة', en: 'Tuna & Sweet Corn Salad', price: 85 }
-    ]
-  },
-  {
-    id: 'grills',
-    ar: 'المشويات',
-    en: 'Grills',
-    icon: '🔥',
-    items: [
-      { id: 'grl1', ar: 'كباب لحمة مشوي', en: 'Grilled Beef Kebab', price: 240 },
-      { id: 'grl2', ar: 'كفتة حاتي مشوية', en: 'Grilled Hati Kofta', price: 195 },
-      { id: 'grl3', ar: 'طرب مشوي', en: 'Grilled Tarb', price: 220 },
-      { id: 'grl4', ar: 'شيش طاووق متبل', en: 'Marinated Shish Tawook', price: 175 },
-      { id: 'grl5', ar: 'نصف فرخة مشوية على الفحم', en: 'Half Charcoal-Grilled Chicken', price: 165 },
-      { id: 'grl6', ar: 'ريش ضاني مشوية', en: 'Grilled Lamb Chops', price: 280 },
-      { id: 'grl7', ar: 'ميكس جريل مشكل', en: 'Mixed Grill Platter', price: 295 },
-      { id: 'grl8', ar: 'سمان مشوي بالتتبيلة', en: 'Grilled Spiced Quail', price: 160 },
-      { id: 'grl9', ar: 'كبدة مشوية بالردة والبهارات', en: 'Spiced Grilled Liver', price: 145 },
-      { id: 'grl10', ar: 'حواوشي بلدي باللحمة', en: 'Traditional Beef Hawawshi', price: 95 }
-    ]
-  },
-  {
-    id: 'sandwiches',
-    ar: 'السندوتشات',
-    en: 'Sandwiches',
-    icon: '🌯',
-    items: [
-      { id: 'snd1', ar: 'سندوتش شاورما لحمة', en: 'Beef Shawarma Sandwich', price: 95 },
-      { id: 'snd2', ar: 'سندوتش شاورما فراخ', en: 'Chicken Shawarma Sandwich', price: 85 },
-      { id: 'snd3', ar: 'سندوتش فاهيتا دجاج', en: 'Chicken Fajita Sandwich', price: 95 },
-      { id: 'snd4', ar: 'سندوتش سجق شرقي', en: 'Oriental Sausage Sandwich', price: 80 },
-      { id: 'snd5', ar: 'سندوتش كبدة إسكندراني', en: 'Alexandrian Liver Sandwich', price: 75 },
-      { id: 'snd6', ar: 'كلوب ساندوتش دجاج', en: 'Chicken Club Sandwich', price: 110 },
-      { id: 'snd7', ar: 'سندوتش زنجر كريسبي', en: 'Crispy Zinger Sandwich', price: 95 },
-      { id: 'snd8', ar: 'سندوتش فيليه سمك مقرمش', en: 'Crispy Fish Fillet Sandwich', price: 105 },
-      { id: 'snd9', ar: 'سندوتش كفتة مشوية', en: 'Grilled Kofta Sandwich', price: 90 },
-      { id: 'snd10', ar: 'سندوتش هوت دوج بالجبنة', en: 'Cheesy Hot Dog Sandwich', price: 75 }
-    ]
-  },
-  {
-    id: 'burgers',
-    ar: 'البرجر',
-    en: 'Burgers',
-    icon: '🍔',
-    items: [
-      { id: 'brg1', ar: 'كلاسيك بيف برجر', en: 'Classic Beef Burger', price: 115 },
-      { id: 'brg2', ar: 'تشيز برجر مزدوج', en: 'Double Cheeseburger', price: 155 },
-      { id: 'brg3', ar: 'مشروم سويس برجر', en: 'Mushroom Swiss Burger', price: 140 },
-      { id: 'brg4', ar: 'كريسبي تشيكن برجر', en: 'Crispy Chicken Burger', price: 115 },
-      { id: 'brg5', ar: 'باربيكيو بيكون برجر', en: 'BBQ Bacon Burger', price: 145 },
-      { id: 'brg6', ar: 'سماش برجر بالجبنة الشيدر', en: 'Cheddar Smash Burger', price: 135 },
-      { id: 'brg7', ar: 'تشيكن رانش برجر', en: 'Chicken Ranch Burger', price: 125 },
-      { id: 'brg8', ar: 'برجر حار بالهالبينو', en: 'Spicy Jalapeno Burger', price: 130 },
-      { id: 'brg9', ar: 'تريبل بيف برجر', en: 'Triple Beef Burger', price: 185 },
-      { id: 'brg10', ar: 'ميني سلايدرز برجر', en: 'Mini Burger Sliders', price: 130 }
-    ]
-  },
-  {
-    id: 'main-courses',
-    ar: 'الأطباق الرئيسية',
-    en: 'Main Courses',
-    icon: '🍽️',
-    items: [
-      { id: 'mn1', ar: 'طاجن لحمة بالبصل', en: 'Beef Tagine with Onions', price: 195 },
-      { id: 'mn2', ar: 'صدور دجاج مشوية بصوص الليمون', en: 'Grilled Chicken Breast with Lemon Sauce', price: 175 },
-      { id: 'mn3', ar: 'ستيك لحمة بصوص الفلفل', en: 'Beef Steak with Pepper Sauce', price: 265 },
-      { id: 'mn4', ar: 'بامية باللحمة في الطاجن', en: 'Okra Tagine with Beef', price: 180 },
-      { id: 'mn5', ar: 'ملوخية بالدجاج', en: 'Molokhia with Chicken', price: 155 },
-      { id: 'mn6', ar: 'أرز بسمتي بالخلطة والمكسرات', en: 'Basmati Rice with Spices & Nuts', price: 75 },
-      { id: 'mn7', ar: 'فتة لحمة بالخل والثوم', en: 'Beef Fattah with Garlic & Vinegar', price: 190 },
-      { id: 'mn8', ar: 'دجاج كوردون بلو', en: 'Chicken Cordon Bleu', price: 185 },
-      { id: 'mn9', ar: 'بيف ستروجانوف', en: 'Beef Stroganoff', price: 225 },
-      { id: 'mn10', ar: 'ورقة لحمة بالخضار', en: 'Slow-Cooked Beef & Vegetables', price: 210 }
-    ]
-  },
-  {
-    id: 'pasta',
-    ar: 'المكرونات',
-    en: 'Pasta',
-    icon: '🍝',
-    items: [
-      { id: 'pst1', ar: 'طاجن مكرونة بالبشاميل', en: 'Baked Pasta with Bechamel', price: 115 },
-      { id: 'pst2', ar: 'نجرسكو دجاج بالوايت صوص', en: 'Chicken Negresco in White Sauce', price: 130 },
-      { id: 'pst3', ar: 'مكرونة أرابياتا حارة', en: 'Spicy Penne Arrabbiata', price: 95 },
-      { id: 'pst4', ar: 'مكرونة ألفريدو بالفراخ', en: 'Chicken Fettuccine Alfredo', price: 135 },
-      { id: 'pst5', ar: 'سباجيتي بولونيز', en: 'Spaghetti Bolognese', price: 120 },
-      { id: 'pst6', ar: 'لازانيا باللحمة المفرومة', en: 'Beef Lasagna', price: 135 },
-      { id: 'pst7', ar: 'مكرونة بالسي فود', en: 'Seafood Pasta', price: 175 },
-      { id: 'pst8', ar: 'فيتوتشيني بالمشروم والكريمة', en: 'Mushroom Cream Fettuccine', price: 115 },
-      { id: 'pst9', ar: 'مكرونة بيستو بالريحان', en: 'Basil Pesto Pasta', price: 110 },
-      { id: 'pst10', ar: 'ماك أند تشيز', en: 'Mac and Cheese', price: 105 }
-    ]
-  },
-  {
-    id: 'meals',
-    ar: 'الوجبات',
-    en: 'Meals',
-    icon: '🍱',
-    items: [
-      { id: 'ml1', ar: 'وجبة ربع فرخة مشوية', en: 'Quarter Charcoal-Grilled Chicken Meal', price: 125 },
-      { id: 'ml2', ar: 'وجبة نصف فرخة مشوية', en: 'Half Charcoal-Grilled Chicken Meal', price: 195 },
-      { id: 'ml3', ar: 'وجبة كفتة مشوية', en: 'Grilled Kofta Meal', price: 185 },
-      { id: 'ml4', ar: 'وجبة شيش طاووق', en: 'Shish Tawook Meal', price: 175 },
-      { id: 'ml5', ar: 'وجبة ميكس جريل', en: 'Mixed Grill Meal', price: 260 },
-      { id: 'ml6', ar: 'وجبة كريسبي تشيكن', en: 'Crispy Chicken Meal', price: 155 },
-      { id: 'ml7', ar: 'وجبة بيف برجر', en: 'Beef Burger Meal', price: 145 },
-      { id: 'ml8', ar: 'وجبة تشيز برجر مزدوج', en: 'Double Cheeseburger Meal', price: 180 },
-      { id: 'ml9', ar: 'وجبة شاورما لحمة', en: 'Beef Shawarma Meal', price: 150 },
-      { id: 'ml10', ar: 'وجبة شاورما فراخ', en: 'Chicken Shawarma Meal', price: 140 }
-    ]
-  },
-  {
-    id: 'pizza',
-    ar: 'البيتزا',
-    en: 'Pizza',
-    icon: '🍕',
-    items: [
-      { id: 'piz1', ar: 'بيتزا مارجريتا كلاسيك', en: 'Classic Margherita Pizza', price: 110 },
-      { id: 'piz2', ar: 'بيتزا بيبروني', en: 'Pepperoni Pizza', price: 145 },
-      { id: 'piz3', ar: 'بيتزا تشيكن رانش', en: 'Chicken Ranch Pizza', price: 155 },
-      { id: 'piz4', ar: 'بيتزا سوبر سوبريم', en: 'Super Supreme Pizza', price: 165 },
-      { id: 'piz5', ar: 'بيتزا أربعة أجبان', en: 'Four Cheese Pizza', price: 150 },
-      { id: 'piz6', ar: 'بيتزا فاهيتا دجاج', en: 'Chicken Fajita Pizza', price: 155 },
-      { id: 'piz7', ar: 'بيتزا سي فود', en: 'Seafood Pizza', price: 195 },
-      { id: 'piz8', ar: 'بيتزا لحمة مفرومة وبصل', en: 'Minced Beef & Onion Pizza', price: 145 },
-      { id: 'piz9', ar: 'بيتزا خضار طازجة', en: 'Fresh Vegetable Pizza', price: 120 },
-      { id: 'piz10', ar: 'بيتزا باربيكيو دجاج', en: 'BBQ Chicken Pizza', price: 155 }
-    ]
-  },
-  {
-    id: 'fresh-juices',
-    ar: 'العصائر الفريش',
-    en: 'Fresh Juices',
-    icon: '🥤',
-    items: [
-      { id: 'juc1', ar: 'عصير برتقال فريش', en: 'Fresh Orange Juice', price: 45 },
-      { id: 'juc2', ar: 'عصير مانجو طبيعي', en: 'Fresh Mango Juice', price: 55 },
-      { id: 'juc3', ar: 'عصير ليمون بالنعناع', en: 'Mint Lemonade', price: 45 },
-      { id: 'juc4', ar: 'عصير فراولة طبيعي', en: 'Fresh Strawberry Juice', price: 50 },
-      { id: 'juc5', ar: 'عصير جوافة بالحليب', en: 'Guava with Milk Juice', price: 50 },
-      { id: 'juc6', ar: 'عصير رمان فريش', en: 'Fresh Pomegranate Juice', price: 55 },
-      { id: 'juc7', ar: 'عصير بطيخ مثلج', en: 'Iced Watermelon Juice', price: 45 },
-      { id: 'juc8', ar: 'عصير كيوي وأناناس', en: 'Kiwi & Pineapple Juice', price: 65 },
-      { id: 'juc9', ar: 'عصير أفوكادو بالعسل والمكسرات', en: 'Avocado with Honey & Nuts', price: 80 },
-      { id: 'juc10', ar: 'موهيتو ليمون ونعناع', en: 'Classic Mojito', price: 55 }
-    ]
-  },
-  {
-    id: 'hot-drinks',
-    ar: 'المشروبات الساخنة',
-    en: 'Hot Drinks',
-    icon: '☕',
-    items: [
-      { id: 'hot1', ar: 'قهوة تركي', en: 'Turkish Coffee', price: 30 },
-      { id: 'hot2', ar: 'إسبريسو', en: 'Espresso', price: 35 },
-      { id: 'hot3', ar: 'كابتشينو', en: 'Cappuccino', price: 45 },
-      { id: 'hot4', ar: 'كافيه لاتيه', en: 'Cafe Latte', price: 45 },
-      { id: 'hot5', ar: 'موكا ساخنة', en: 'Hot Mocha', price: 50 },
-      { id: 'hot6', ar: 'هوت شوكليت', en: 'Hot Chocolate', price: 50 },
-      { id: 'hot7', ar: 'شاي أحمر', en: 'Black Tea', price: 20 },
-      { id: 'hot8', ar: 'شاي أخضر بالنعناع', en: 'Green Tea with Mint', price: 25 },
-      { id: 'hot9', ar: 'سحلب بالمكسرات', en: 'Sahlab with Nuts', price: 45 },
-      { id: 'hot10', ar: 'قرفة بالزنجبيل', en: 'Cinnamon with Ginger', price: 30 }
-    ]
-  },
-  {
-    id: 'desserts',
-    ar: 'الحلويات',
-    en: 'Desserts',
-    icon: '🍰',
-    items: [
-      { id: 'des1', ar: 'أم علي بالمكسرات', en: 'Om Ali with Nuts', price: 65 },
-      { id: 'des2', ar: 'كنافة بالقشطة', en: 'Kunafa with Cream', price: 60 },
-      { id: 'des3', ar: 'بسبوسة باللوز', en: 'Basbousa with Almonds', price: 55 },
-      { id: 'des4', ar: 'رز بلبن فرن', en: 'Baked Rice Pudding', price: 45 },
-      { id: 'des5', ar: 'تشيز كيك فراولة', en: 'Strawberry Cheesecake', price: 75 },
-      { id: 'des6', ar: 'مولتن كيك شوكولاتة', en: 'Chocolate Molten Cake', price: 80 },
-      { id: 'des7', ar: 'براونيز شوكولاتة', en: 'Chocolate Brownies', price: 70 },
-      { id: 'des8', ar: 'آيس كريم فانيليا وشوكولاتة', en: 'Vanilla & Chocolate Ice Cream', price: 55 },
-      { id: 'des9', ar: 'كريب نوتيلا وموز', en: 'Nutella & Banana Crepe', price: 75 },
-      { id: 'des10', ar: 'مهلبية بالورد', en: 'Rose Mahalabia', price: 45 }
-    ]
-  }
-];
-
-// خريطة سريعة للأصناف
-const ITEMS_MAP = {};
-MENU_DATA.forEach(cat => {
-  cat.items.forEach(item => {
-    ITEMS_MAP[item.id] = { ...item, catAr: cat.ar, icon: cat.icon };
-  });
-});
-
-// سلة الطلبات { itemId: qty }
+let APP_SETTINGS = { ...FALLBACK_DATA.settings, colors: { ...FALLBACK_DATA.settings.colors } };
+let MENU_DATA = FALLBACK_DATA.categories;
+let ITEMS_MAP = {};
 const cart = {};
+let activeCatId = '';
 
 const track = document.getElementById('categoriesTrack');
 const productsArea = document.getElementById('productsArea');
@@ -996,9 +788,25 @@ const formCardTitle = document.getElementById('formCardTitle');
 const formError = document.getElementById('formError');
 const sendWhatsappBtn = document.getElementById('sendWhatsappBtn');
 
-let activeCatId = MENU_DATA[0].id;
+function applySettings() {
+  const s = APP_SETTINGS;
+  const c = s.colors || {};
+  const root = document.documentElement;
 
-// تهيئة وضع الطاولة أو الدليفري بناءً على رابط QR
+  if (c.primary) root.style.setProperty('--primary', c.primary);
+  if (c.primaryDeep) root.style.setProperty('--primary-deep', c.primaryDeep);
+  if (c.secondary) root.style.setProperty('--secondary', c.secondary);
+  if (c.bg) root.style.setProperty('--bg', c.bg);
+  if (c.card) root.style.setProperty('--card', c.card);
+  if (c.strip) root.style.setProperty('--strip', c.strip);
+  if (c.wa) root.style.setProperty('--wa', c.wa);
+
+  document.getElementById('headerBadge').textContent = s.badgeAr || '✦ قائمة الطعام الرقمية ✦';
+  document.getElementById('restaurantTitle').textContent = s.restaurantNameAr || 'منيو المطعم';
+  document.getElementById('restaurantSubtitle').textContent = s.restaurantSubtitleAr || 'اختر أصنافك وأرسل طلبك مباشرة عبر واتساب';
+  document.title = `${s.restaurantNameAr || 'منيو المطعم'} | Digital Menu`;
+}
+
 function initOrderMode() {
   if (TABLE_NAME) {
     tableBanner.style.display = 'block';
@@ -1014,13 +822,159 @@ function initOrderMode() {
   }
 }
 
+function parseCsvRows(csvText) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+
+  const cleanText = csvText.replace(/^\uFEFF/, '');
+  for (let i = 0; i < cleanText.length; i++) {
+    const ch = cleanText[i];
+    const next = cleanText[i + 1];
+
+    if (ch === '"') {
+      if (inQuotes && next === '"') {
+        cell += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      row.push(cell.trim());
+      cell = '';
+    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (ch === '\r' && next === '\n') i++;
+      row.push(cell.trim());
+      if (row.some(v => v !== '')) rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell.trim());
+    if (row.some(v => v !== '')) rows.push(row);
+  }
+  return rows;
+}
+
+function slugifyId(str, fallback) {
+  const s = (str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return s || fallback;
+}
+
+function csvToCategories(csvText) {
+  const rows = parseCsvRows(csvText);
+  if (rows.length < 2) return [];
+
+  const headers = rows[0].map(h => h.toLowerCase().trim());
+  const idxOf = (names, fallbackIdx) => {
+    for (const name of names) {
+      const idx = headers.indexOf(name);
+      if (idx !== -1) return idx;
+    }
+    return fallbackIdx;
+  };
+
+  const cCatId = idxOf(['category_id', 'cat_id', 'categoryid'], 0);
+  const cCatAr = idxOf(['category_ar', 'cat_ar', 'category'], 1);
+  const cCatEn = idxOf(['category_en', 'cat_en'], 2);
+  const cCatIcon = idxOf(['category_icon', 'cat_icon', 'icon'], 3);
+  const cItemId = idxOf(['item_id', 'id'], 4);
+  const cItemAr = idxOf(['item_ar', 'name_ar', 'name', 'item'], 5);
+  const cItemEn = idxOf(['item_en', 'name_en'], 6);
+  const cPrice = idxOf(['price'], 7);
+  const cImg = idxOf(['img', 'image', 'image_url'], 8);
+
+  const catMap = new Map();
+
+  for (let r = 1; r < rows.length; r++) {
+    const cols = rows[r];
+    const itemAr = (cols[cItemAr] || '').trim();
+    const catAr = (cols[cCatAr] || '').trim();
+    const rawPrice = (cols[cPrice] || '').replace(/[^0-9.]/g, '');
+    const price = parseFloat(rawPrice);
+
+    if (!itemAr && !catAr) continue;
+
+    const catId = (cols[cCatId] || '').trim() || slugifyId(cols[cCatEn] || catAr, `cat-${r}`);
+    const catEn = (cols[cCatEn] || '').trim();
+    const catIcon = (cols[cCatIcon] || '').trim() || '🍽️';
+
+    if (!catMap.has(catId)) {
+      catMap.set(catId, {
+        id: catId,
+        ar: catAr || catId,
+        en: catEn,
+        icon: catIcon,
+        items: []
+      });
+    }
+
+    if (itemAr) {
+      const catObj = catMap.get(catId);
+      const itemId = (cols[cItemId] || '').trim() || `${catId}-${r}`;
+      const itemEn = (cols[cItemEn] || '').trim();
+      const img = (cols[cImg] || '').trim();
+      catObj.items.push({
+        id: itemId,
+        ar: itemAr,
+        en: itemEn,
+        price: isNaN(price) ? 0 : price,
+        img
+      });
+    }
+  }
+
+  return Array.from(catMap.values());
+}
+
+function buildThumbHtml(item, cat) {
+  const safeImg = (item.img || '').trim();
+  const icon = cat.icon || '🍽️';
+  if (safeImg) {
+    return `
+      <div class="product-thumb">
+        <span class="product-cat-tag">${cat.ar}</span>
+        <img src="${safeImg}" alt="${item.ar}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+        <span style="display:none;">${icon}</span>
+      </div>
+    `;
+  }
+  return `
+    <div class="product-thumb">
+      <span class="product-cat-tag">${cat.ar}</span>
+      <span>${icon}</span>
+    </div>
+  `;
+}
+
 function buildMenu() {
+  track.innerHTML = '';
+  productsArea.querySelectorAll('.category-section').forEach(el => el.remove());
+  ITEMS_MAP = {};
+
+  if (!Array.isArray(MENU_DATA) || MENU_DATA.length === 0) {
+    emptySearch.style.display = 'block';
+    emptySearch.textContent = 'لا توجد أصناف مضافة حالياً.';
+    return;
+  }
+
+  activeCatId = MENU_DATA[0].id;
+  const cur = APP_SETTINGS.currencyAr || 'ج.م';
+
   MENU_DATA.forEach((cat, idx) => {
+    cat.items.forEach(item => {
+      ITEMS_MAP[item.id] = { ...item, catAr: cat.ar, icon: cat.icon || '🍽️' };
+    });
+
     const pill = document.createElement('button');
     pill.type = 'button';
     pill.className = 'cat-pill' + (idx === 0 ? ' is-active' : '');
     pill.dataset.cat = cat.id;
-    pill.innerHTML = `<span>${cat.icon} ${cat.ar}</span> <span class="cat-en">${cat.en}</span>`;
+    pill.innerHTML = `<span>${cat.icon || '🍽️'} ${cat.ar}</span> <span class="cat-en">${cat.en || ''}</span>`;
     pill.addEventListener('click', () => selectCategory(cat.id, pill));
     track.appendChild(pill);
 
@@ -1034,19 +988,16 @@ function buildMenu() {
     cat.items.forEach(item => {
       const card = document.createElement('article');
       card.className = 'product-card';
-      card.dataset.search = `${item.ar} ${item.en} ${cat.ar} ${cat.en}`.toLowerCase();
+      card.dataset.search = `${item.ar} ${item.en || ''} ${cat.ar} ${cat.en || ''}`.toLowerCase();
       card.innerHTML = `
-        <div class="product-thumb">
-          <span class="product-cat-tag">${cat.ar}</span>
-          <span>${cat.icon}</span>
-        </div>
+        ${buildThumbHtml(item, cat)}
         <div class="product-body">
           <div>
             <h3 class="product-title-ar">${item.ar}</h3>
-            <p class="product-title-en">${item.en}</p>
+            <p class="product-title-en">${item.en || ''}</p>
           </div>
           <div class="product-footer">
-            <span class="product-price">${item.price} <small>ج.م</small></span>
+            <span class="product-price">${item.price} <small>${cur}</small></span>
             <div class="card-action" id="action-${item.id}"></div>
           </div>
         </div>
@@ -1059,6 +1010,7 @@ function buildMenu() {
   });
 
   renderAllCardActions();
+  updateCartUI();
 }
 
 function renderCardAction(itemId) {
@@ -1109,9 +1061,10 @@ function getCartTotals() {
 
 function updateCartUI() {
   const { count, total } = getCartTotals();
+  const cur = APP_SETTINGS.currencyAr || 'ج.م';
   cartCountEl.textContent = `${count} صنف`;
-  cartTotalBarEl.textContent = `${total} ج.م`;
-  modalTotalEl.textContent = `${total} ج.م`;
+  cartTotalBarEl.textContent = `${total} ${cur}`;
+  modalTotalEl.textContent = `${total} ${cur}`;
 
   if (count > 0) {
     cartBar.classList.add('is-visible');
@@ -1124,6 +1077,7 @@ function updateCartUI() {
 }
 
 function renderCartModalList() {
+  const cur = APP_SETTINGS.currencyAr || 'ج.م';
   cartItemsList.innerHTML = '';
   Object.entries(cart).forEach(([id, qty]) => {
     const item = ITEMS_MAP[id];
@@ -1133,7 +1087,7 @@ function renderCartModalList() {
     row.innerHTML = `
       <div>
         <div class="cart-item-name">${item.ar}</div>
-        <div class="cart-item-sub">${item.price} ج.م × ${qty} = ${item.price * qty} ج.م</div>
+        <div class="cart-item-sub">${item.price} ${cur} × ${qty} = ${item.price * qty} ${cur}</div>
       </div>
       <div class="qty-box">
         <button type="button" class="qty-btn" onclick="updateQty('${id}', -1)">-</button>
@@ -1208,23 +1162,22 @@ cartModal.addEventListener('click', (e) => {
   }
 });
 
-// إرسال الطلب على واتساب
 sendWhatsappBtn.addEventListener('click', () => {
   formError.style.display = 'none';
   const { count, total } = getCartTotals();
   if (count === 0) return;
 
+  const cur = APP_SETTINGS.currencyAr || 'ج.م';
+  const waPhone = (APP_SETTINGS.whatsapp || '201000000000').replace(/[^0-9]/g, '');
   const notes = document.getElementById('orderNotes').value.trim();
   let lines = [];
-  lines.push('🛎️ *طلب جديد من المنيو الرقمي*');
+  lines.push(`🛎️ *طلب جديد — ${APP_SETTINGS.restaurantNameAr || 'المنيو الرقمي'}*`);
   lines.push('━━━━━━━━━━━━━━');
 
   if (TABLE_NAME) {
-    // حالة QR الطاولة: إرسال اسم الطاولة فقط
     lines.push(`🪑 *نوع الطلب:* طاولة داخل المطعم`);
     lines.push(`📍 *اسم / رقم الطاولة:* ${TABLE_NAME}`);
   } else {
-    // حالة خارج الطاولة: التحقق الإجباري من الاسم والموبايل والعنوان
     const name = document.getElementById('custName').value.trim();
     const phone = document.getElementById('custPhone').value.trim();
     const address = document.getElementById('custAddress').value.trim();
@@ -1247,24 +1200,69 @@ sendWhatsappBtn.addEventListener('click', () => {
   Object.entries(cart).forEach(([id, qty], index) => {
     const item = ITEMS_MAP[id];
     if (item) {
-      lines.push(`${index + 1}. ${item.ar} (${qty} × ${item.price}) = *${item.price * qty} ج.م*`);
+      lines.push(`${index + 1}. ${item.ar} (${qty} × ${item.price}) = *${item.price * qty} ${cur}*`);
     }
   });
 
   lines.push('━━━━━━━━━━━━━━');
-  lines.push(`💰 *الإجمالي:* *${total} ج.م*`);
+  lines.push(`💰 *الإجمالي:* *${total} ${cur}*`);
 
   if (notes) {
     lines.push(`📝 *ملاحظات:* ${notes}`);
   }
 
   const msg = encodeURIComponent(lines.join('\n'));
-  const waUrl = `https://wa.me/${RESTAURANT_WHATSAPP}?text=${msg}`;
+  const waUrl = `https://wa.me/${waPhone}?text=${msg}`;
   window.open(waUrl, '_blank');
 });
 
-initOrderMode();
-buildMenu();
+async function loadMenuSource() {
+  initOrderMode();
+
+  // تحميل الإعدادات والبيانات الاحتياطية من menu.json أولاً إن وجد
+  try {
+    const jsonRes = await fetch(`./menu.json?v=${Date.now()}`, { cache: 'no-store' });
+    if (jsonRes.ok) {
+      const jsonData = await jsonRes.json();
+      if (jsonData && typeof jsonData === 'object') {
+        APP_SETTINGS = {
+          ...FALLBACK_DATA.settings,
+          ...(jsonData.settings || {}),
+          colors: {
+            ...FALLBACK_DATA.settings.colors,
+            ...((jsonData.settings && jsonData.settings.colors) || {})
+          }
+        };
+        if (Array.isArray(jsonData.categories) && jsonData.categories.length > 0) {
+          MENU_DATA = jsonData.categories;
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('menu.json not used/available:', err);
+  }
+
+  // قراءة الأصناف والأقسام مباشرة من رابط Google Sheets CSV
+  if (SHEETS_CSV_URL) {
+    try {
+      const sep = SHEETS_CSV_URL.includes('?') ? '&' : '?';
+      const csvRes = await fetch(`${SHEETS_CSV_URL}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+      if (!csvRes.ok) throw new Error('Failed to fetch Google Sheets CSV');
+      const csvText = await csvRes.text();
+      const sheetCats = csvToCategories(csvText);
+      if (Array.isArray(sheetCats) && sheetCats.length > 0) {
+        MENU_DATA = sheetCats;
+      }
+    } catch (err) {
+      console.warn('Using fallback/menu.json data due to CSV error:', err);
+    }
+  }
+
+  applySettings();
+  buildMenu();
+}
+
+loadMenuSource();
 </script>
 </body>
 </html>
