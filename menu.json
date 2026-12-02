@@ -1,18 +1,18 @@
 {
   "settings": {
-    "whatsapp": "201000000000",
+    "whatsapp": "201064280870",
+    "currencyAr": "ج.م",
     "restaurantNameAr": "منيو المطعم",
     "restaurantSubtitleAr": "اختر أصنافك وأرسل طلبك مباشرة عبر واتساب",
     "badgeAr": "✦ قائمة الطعام الرقمية ✦",
-    "currencyAr": "ج.م",
     "colors": {
-      "primary": "#E05A36",
-      "primaryDeep": "#C04221",
-      "secondary": "#15332C",
-      "bg": "#FBF8F3",
-      "card": "#FFFFFF",
-      "strip": "#F8ECE3",
-      "wa": "#1E9E52"
+      "primary": "#e05a36",
+      "primaryDeep": "#c04221",
+      "secondary": "#15332c",
+      "bg": "#ffa200",
+      "card": "#ffffff",
+      "strip": "#f8ece3",
+      "wa": "#1e9e52"
     }
   },
   "categories": [
@@ -22,16 +22,76 @@
       "en": "Appetizers",
       "icon": "🥟",
       "items": [
-        { "id": "app1", "ar": "سمبوسة لحمة", "en": "Meat Sambousek", "price": 65, "img": "" },
-        { "id": "app2", "ar": "سمبوسة جبنة", "en": "Cheese Sambousek", "price": 60, "img": "" },
-        { "id": "app3", "ar": "أصابع موتزاريلا مقرمشة", "en": "Crispy Mozzarella Sticks", "price": 75, "img": "" },
-        { "id": "app4", "ar": "بطاطس ودجز بالبهارات", "en": "Spiced Potato Wedges", "price": 55, "img": "" },
-        { "id": "app5", "ar": "حمص بالطحينة وزيت الزيتون", "en": "Hummus with Tahini & Olive Oil", "price": 50, "img": "" },
-        { "id": "app6", "ar": "بابا غنوج مدخن", "en": "Smoked Baba Ganoush", "price": 50, "img": "" },
-        { "id": "app7", "ar": "ورق عنب بدبس الرمان", "en": "Stuffed Vine Leaves with Pomegranate Molasses", "price": 70, "img": "" },
-        { "id": "app8", "ar": "كبيبة شامية مقلية", "en": "Fried Syrian Kibbeh", "price": 80, "img": "" },
-        { "id": "app9", "ar": "أجنحة دجاج باربيكيو", "en": "BBQ Chicken Wings", "price": 95, "img": "" },
-        { "id": "app10", "ar": "حلقات بصل مقرمشة", "en": "Crispy Onion Rings", "price": 55, "img": "" }
+        {
+          "id": "app1",
+          "ar": "سمبوسة لحمة",
+          "en": "Meat Sambousek",
+          "price": 65,
+          "img": ""
+        },
+        {
+          "id": "app2",
+          "ar": "سمبوسة جبنة",
+          "en": "Cheese Sambousek",
+          "price": 60,
+          "img": ""
+        },
+        {
+          "id": "app3",
+          "ar": "أصابع موتزاريلا مقرمشة",
+          "en": "Crispy Mozzarella Sticks",
+          "price": 75,
+          "img": ""
+        },
+        {
+          "id": "app4",
+          "ar": "بطاطس ودجز بالبهارات",
+          "en": "Spiced Potato Wedges",
+          "price": 55,
+          "img": ""
+        },
+        {
+          "id": "app5",
+          "ar": "حمص بالطحينة وزيت الزيتون",
+          "en": "Hummus with Tahini & Olive Oil",
+          "price": 50,
+          "img": ""
+        },
+        {
+          "id": "app6",
+          "ar": "بابا غنوج مدخن",
+          "en": "Smoked Baba Ganoush",
+          "price": 50,
+          "img": ""
+        },
+        {
+          "id": "app7",
+          "ar": "ورق عنب بدبس الرمان",
+          "en": "Stuffed Vine Leaves with Pomegranate Molasses",
+          "price": 70,
+          "img": ""
+        },
+        {
+          "id": "app8",
+          "ar": "كبيبة شامية مقلية",
+          "en": "Fried Syrian Kibbeh",
+          "price": 80,
+          "img": ""
+        },
+        {
+          "id": "app9",
+          "ar": "أجنحة دجاج باربيكيو",
+          "en": "BBQ Chicken Wings",
+          "price": 95,
+          "img": ""
+        },
+        {
+          "id": "app10",
+          "ar": "حلقات بصل مقرمشة",
+          "en": "Crispy Onion Rings",
+          "price": 55,
+          "img": ""
+        }
       ]
     },
     {
@@ -40,16 +100,76 @@
       "en": "Soups",
       "icon": "🍲",
       "items": [
-        { "id": "sup1", "ar": "شوربة عدس بالكمون", "en": "Lentil Soup with Cumin", "price": 45, "img": "" },
-        { "id": "sup2", "ar": "شوربة كريمة الدجاج", "en": "Cream of Chicken Soup", "price": 65, "img": "" },
-        { "id": "sup3", "ar": "شوربة سي فود", "en": "Seafood Soup", "price": 95, "img": "" },
-        { "id": "sup4", "ar": "شوربة لسان عصفور", "en": "Orzo Soup", "price": 40, "img": "" },
-        { "id": "sup5", "ar": "شوربة كريمة المشروم", "en": "Cream of Mushroom Soup", "price": 65, "img": "" },
-        { "id": "sup6", "ar": "شوربة خضار طازجة", "en": "Fresh Vegetable Soup", "price": 45, "img": "" },
-        { "id": "sup7", "ar": "شوربة طماطم بالريحان", "en": "Tomato Basil Soup", "price": 50, "img": "" },
-        { "id": "sup8", "ar": "شوربة بصل فرنسية", "en": "French Onion Soup", "price": 55, "img": "" },
-        { "id": "sup9", "ar": "شوربة ذرة حلوة بالدجاج", "en": "Sweet Corn Chicken Soup", "price": 60, "img": "" },
-        { "id": "sup10", "ar": "شوربة كوارع", "en": "Trotters Soup", "price": 85, "img": "" }
+        {
+          "id": "sup1",
+          "ar": "شوربة عدس بالكمون",
+          "en": "Lentil Soup with Cumin",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "sup2",
+          "ar": "شوربة كريمة الدجاج",
+          "en": "Cream of Chicken Soup",
+          "price": 65,
+          "img": ""
+        },
+        {
+          "id": "sup3",
+          "ar": "شوربة سي فود",
+          "en": "Seafood Soup",
+          "price": 95,
+          "img": ""
+        },
+        {
+          "id": "sup4",
+          "ar": "شوربة لسان عصفور",
+          "en": "Orzo Soup",
+          "price": 40,
+          "img": ""
+        },
+        {
+          "id": "sup5",
+          "ar": "شوربة كريمة المشروم",
+          "en": "Cream of Mushroom Soup",
+          "price": 65,
+          "img": ""
+        },
+        {
+          "id": "sup6",
+          "ar": "شوربة خضار طازجة",
+          "en": "Fresh Vegetable Soup",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "sup7",
+          "ar": "شوربة طماطم بالريحان",
+          "en": "Tomato Basil Soup",
+          "price": 50,
+          "img": ""
+        },
+        {
+          "id": "sup8",
+          "ar": "شوربة بصل فرنسية",
+          "en": "French Onion Soup",
+          "price": 55,
+          "img": ""
+        },
+        {
+          "id": "sup9",
+          "ar": "شوربة ذرة حلوة بالدجاج",
+          "en": "Sweet Corn Chicken Soup",
+          "price": 60,
+          "img": ""
+        },
+        {
+          "id": "sup10",
+          "ar": "شوربة كوارع",
+          "en": "Trotters Soup",
+          "price": 85,
+          "img": ""
+        }
       ]
     },
     {
@@ -58,16 +178,76 @@
       "en": "Salads",
       "icon": "🥗",
       "items": [
-        { "id": "sal1", "ar": "سلطة فتوش بالرمان", "en": "Fattoush Salad with Pomegranate", "price": 60, "img": "" },
-        { "id": "sal2", "ar": "سلطة تبولة لبنانية", "en": "Lebanese Tabbouleh Salad", "price": 60, "img": "" },
-        { "id": "sal3", "ar": "سلطة سيزر بالدجاج", "en": "Chicken Caesar Salad", "price": 95, "img": "" },
-        { "id": "sal4", "ar": "سلطة يونانية بالجبنة الفيتا", "en": "Greek Salad with Feta Cheese", "price": 75, "img": "" },
-        { "id": "sal5", "ar": "سلطة بلدي طازجة", "en": "Fresh Oriental Green Salad", "price": 35, "img": "" },
-        { "id": "sal6", "ar": "سلطة كول سلو", "en": "Coleslaw Salad", "price": 40, "img": "" },
-        { "id": "sal7", "ar": "سلطة طحينة", "en": "Tahini Salad", "price": 35, "img": "" },
-        { "id": "sal8", "ar": "سلطة باذنجان مشوي", "en": "Grilled Eggplant Salad", "price": 45, "img": "" },
-        { "id": "sal9", "ar": "سلطة جرجير بالمشروم والبارميزان", "en": "Rocket Salad with Mushroom & Parmesan", "price": 75, "img": "" },
-        { "id": "sal10", "ar": "سلطة تونة بالذرة الحلوة", "en": "Tuna & Sweet Corn Salad", "price": 85, "img": "" }
+        {
+          "id": "sal1",
+          "ar": "سلطة فتوش بالرمان",
+          "en": "Fattoush Salad with Pomegranate",
+          "price": 60,
+          "img": ""
+        },
+        {
+          "id": "sal2",
+          "ar": "سلطة تبولة لبنانية",
+          "en": "Lebanese Tabbouleh Salad",
+          "price": 60,
+          "img": ""
+        },
+        {
+          "id": "sal3",
+          "ar": "سلطة سيزر بالدجاج",
+          "en": "Chicken Caesar Salad",
+          "price": 95,
+          "img": ""
+        },
+        {
+          "id": "sal4",
+          "ar": "سلطة يونانية بالجبنة الفيتا",
+          "en": "Greek Salad with Feta Cheese",
+          "price": 75,
+          "img": ""
+        },
+        {
+          "id": "sal5",
+          "ar": "سلطة بلدي طازجة",
+          "en": "Fresh Oriental Green Salad",
+          "price": 35,
+          "img": ""
+        },
+        {
+          "id": "sal6",
+          "ar": "سلطة كول سلو",
+          "en": "Coleslaw Salad",
+          "price": 40,
+          "img": ""
+        },
+        {
+          "id": "sal7",
+          "ar": "سلطة طحينة",
+          "en": "Tahini Salad",
+          "price": 35,
+          "img": ""
+        },
+        {
+          "id": "sal8",
+          "ar": "سلطة باذنجان مشوي",
+          "en": "Grilled Eggplant Salad",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "sal9",
+          "ar": "سلطة جرجير بالمشروم والبارميزان",
+          "en": "Rocket Salad with Mushroom & Parmesan",
+          "price": 75,
+          "img": ""
+        },
+        {
+          "id": "sal10",
+          "ar": "سلطة تونة بالذرة الحلوة",
+          "en": "Tuna & Sweet Corn Salad",
+          "price": 85,
+          "img": ""
+        }
       ]
     },
     {
@@ -76,16 +256,76 @@
       "en": "Grills",
       "icon": "🔥",
       "items": [
-        { "id": "grl1", "ar": "كباب لحمة مشوي", "en": "Grilled Beef Kebab", "price": 240, "img": "" },
-        { "id": "grl2", "ar": "كفتة حاتي مشوية", "en": "Grilled Hati Kofta", "price": 195, "img": "" },
-        { "id": "grl3", "ar": "طرب مشوي", "en": "Grilled Tarb", "price": 220, "img": "" },
-        { "id": "grl4", "ar": "شيش طاووق متبل", "en": "Marinated Shish Tawook", "price": 175, "img": "" },
-        { "id": "grl5", "ar": "نصف فرخة مشوية على الفحم", "en": "Half Charcoal-Grilled Chicken", "price": 165, "img": "" },
-        { "id": "grl6", "ar": "ريش ضاني مشوية", "en": "Grilled Lamb Chops", "price": 280, "img": "" },
-        { "id": "grl7", "ar": "ميكس جريل مشكل", "en": "Mixed Grill Platter", "price": 295, "img": "" },
-        { "id": "grl8", "ar": "سمان مشوي بالتتبيلة", "en": "Grilled Spiced Quail", "price": 160, "img": "" },
-        { "id": "grl9", "ar": "كبدة مشوية بالردة والبهارات", "en": "Spiced Grilled Liver", "price": 145, "img": "" },
-        { "id": "grl10", "ar": "حواوشي بلدي باللحمة", "en": "Traditional Beef Hawawshi", "price": 95, "img": "" }
+        {
+          "id": "grl1",
+          "ar": "كباب لحمة مشوي",
+          "en": "Grilled Beef Kebab",
+          "price": 240,
+          "img": ""
+        },
+        {
+          "id": "grl2",
+          "ar": "كفتة حاتي مشوية",
+          "en": "Grilled Hati Kofta",
+          "price": 195,
+          "img": ""
+        },
+        {
+          "id": "grl3",
+          "ar": "طرب مشوي",
+          "en": "Grilled Tarb",
+          "price": 220,
+          "img": ""
+        },
+        {
+          "id": "grl4",
+          "ar": "شيش طاووق متبل",
+          "en": "Marinated Shish Tawook",
+          "price": 175,
+          "img": ""
+        },
+        {
+          "id": "grl5",
+          "ar": "نصف فرخة مشوية على الفحم",
+          "en": "Half Charcoal-Grilled Chicken",
+          "price": 165,
+          "img": ""
+        },
+        {
+          "id": "grl6",
+          "ar": "ريش ضاني مشوية",
+          "en": "Grilled Lamb Chops",
+          "price": 280,
+          "img": ""
+        },
+        {
+          "id": "grl7",
+          "ar": "ميكس جريل مشكل",
+          "en": "Mixed Grill Platter",
+          "price": 295,
+          "img": ""
+        },
+        {
+          "id": "grl8",
+          "ar": "سمان مشوي بالتتبيلة",
+          "en": "Grilled Spiced Quail",
+          "price": 160,
+          "img": ""
+        },
+        {
+          "id": "grl9",
+          "ar": "كبدة مشوية بالردة والبهارات",
+          "en": "Spiced Grilled Liver",
+          "price": 145,
+          "img": ""
+        },
+        {
+          "id": "grl10",
+          "ar": "حواوشي بلدي باللحمة",
+          "en": "Traditional Beef Hawawshi",
+          "price": 95,
+          "img": ""
+        }
       ]
     },
     {
@@ -94,16 +334,76 @@
       "en": "Sandwiches",
       "icon": "🌯",
       "items": [
-        { "id": "snd1", "ar": "سندوتش شاورما لحمة", "en": "Beef Shawarma Sandwich", "price": 95, "img": "" },
-        { "id": "snd2", "ar": "سندوتش شاورما فراخ", "en": "Chicken Shawarma Sandwich", "price": 85, "img": "" },
-        { "id": "snd3", "ar": "سندوتش فاهيتا دجاج", "en": "Chicken Fajita Sandwich", "price": 95, "img": "" },
-        { "id": "snd4", "ar": "سندوتش سجق شرقي", "en": "Oriental Sausage Sandwich", "price": 80, "img": "" },
-        { "id": "snd5", "ar": "سندوتش كبدة إسكندراني", "en": "Alexandrian Liver Sandwich", "price": 75, "img": "" },
-        { "id": "snd6", "ar": "كلوب ساندوتش دجاج", "en": "Chicken Club Sandwich", "price": 110, "img": "" },
-        { "id": "snd7", "ar": "سندوتش زنجر كريسبي", "en": "Crispy Zinger Sandwich", "price": 95, "img": "" },
-        { "id": "snd8", "ar": "سندوتش فيليه سمك مقرمش", "en": "Crispy Fish Fillet Sandwich", "price": 105, "img": "" },
-        { "id": "snd9", "ar": "سندوتش كفتة مشوية", "en": "Grilled Kofta Sandwich", "price": 90, "img": "" },
-        { "id": "snd10", "ar": "سندوتش هوت دوج بالجبنة", "en": "Cheesy Hot Dog Sandwich", "price": 75, "img": "" }
+        {
+          "id": "snd1",
+          "ar": "سندوتش شاورما لحمة",
+          "en": "Beef Shawarma Sandwich",
+          "price": 95,
+          "img": ""
+        },
+        {
+          "id": "snd2",
+          "ar": "سندوتش شاورما فراخ",
+          "en": "Chicken Shawarma Sandwich",
+          "price": 85,
+          "img": ""
+        },
+        {
+          "id": "snd3",
+          "ar": "سندوتش فاهيتا دجاج",
+          "en": "Chicken Fajita Sandwich",
+          "price": 95,
+          "img": ""
+        },
+        {
+          "id": "snd4",
+          "ar": "سندوتش سجق شرقي",
+          "en": "Oriental Sausage Sandwich",
+          "price": 80,
+          "img": ""
+        },
+        {
+          "id": "snd5",
+          "ar": "سندوتش كبدة إسكندراني",
+          "en": "Alexandrian Liver Sandwich",
+          "price": 75,
+          "img": ""
+        },
+        {
+          "id": "snd6",
+          "ar": "كلوب ساندوتش دجاج",
+          "en": "Chicken Club Sandwich",
+          "price": 110,
+          "img": ""
+        },
+        {
+          "id": "snd7",
+          "ar": "سندوتش زنجر كريسبي",
+          "en": "Crispy Zinger Sandwich",
+          "price": 95,
+          "img": ""
+        },
+        {
+          "id": "snd8",
+          "ar": "سندوتش فيليه سمك مقرمش",
+          "en": "Crispy Fish Fillet Sandwich",
+          "price": 105,
+          "img": ""
+        },
+        {
+          "id": "snd9",
+          "ar": "سندوتش كفتة مشوية",
+          "en": "Grilled Kofta Sandwich",
+          "price": 90,
+          "img": ""
+        },
+        {
+          "id": "snd10",
+          "ar": "سندوتش هوت دوج بالجبنة",
+          "en": "Cheesy Hot Dog Sandwich",
+          "price": 75,
+          "img": ""
+        }
       ]
     },
     {
@@ -112,16 +412,76 @@
       "en": "Burgers",
       "icon": "🍔",
       "items": [
-        { "id": "brg1", "ar": "كلاسيك بيف برجر", "en": "Classic Beef Burger", "price": 115, "img": "" },
-        { "id": "brg2", "ar": "تشيز برجر مزدوج", "en": "Double Cheeseburger", "price": 155, "img": "" },
-        { "id": "brg3", "ar": "مشروم سويس برجر", "en": "Mushroom Swiss Burger", "price": 140, "img": "" },
-        { "id": "brg4", "ar": "كريسبي تشيكن برجر", "en": "Crispy Chicken Burger", "price": 115, "img": "" },
-        { "id": "brg5", "ar": "باربيكيو بيكون برجر", "en": "BBQ Bacon Burger", "price": 145, "img": "" },
-        { "id": "brg6", "ar": "سماش برجر بالجبنة الشيدر", "en": "Cheddar Smash Burger", "price": 135, "img": "" },
-        { "id": "brg7", "ar": "تشيكن رانش برجر", "en": "Chicken Ranch Burger", "price": 125, "img": "" },
-        { "id": "brg8", "ar": "برجر حار بالهالبينو", "en": "Spicy Jalapeno Burger", "price": 130, "img": "" },
-        { "id": "brg9", "ar": "تريبل بيف برجر", "en": "Triple Beef Burger", "price": 185, "img": "" },
-        { "id": "brg10", "ar": "ميني سلايدرز برجر", "en": "Mini Burger Sliders", "price": 130, "img": "" }
+        {
+          "id": "brg1",
+          "ar": "كلاسيك بيف برجر",
+          "en": "Classic Beef Burger",
+          "price": 115,
+          "img": ""
+        },
+        {
+          "id": "brg2",
+          "ar": "تشيز برجر مزدوج",
+          "en": "Double Cheeseburger",
+          "price": 155,
+          "img": ""
+        },
+        {
+          "id": "brg3",
+          "ar": "مشروم سويس برجر",
+          "en": "Mushroom Swiss Burger",
+          "price": 140,
+          "img": ""
+        },
+        {
+          "id": "brg4",
+          "ar": "كريسبي تشيكن برجر",
+          "en": "Crispy Chicken Burger",
+          "price": 115,
+          "img": ""
+        },
+        {
+          "id": "brg5",
+          "ar": "باربيكيو بيكون برجر",
+          "en": "BBQ Bacon Burger",
+          "price": 145,
+          "img": ""
+        },
+        {
+          "id": "brg6",
+          "ar": "سماش برجر بالجبنة الشيدر",
+          "en": "Cheddar Smash Burger",
+          "price": 135,
+          "img": ""
+        },
+        {
+          "id": "brg7",
+          "ar": "تشيكن رانش برجر",
+          "en": "Chicken Ranch Burger",
+          "price": 125,
+          "img": ""
+        },
+        {
+          "id": "brg8",
+          "ar": "برجر حار بالهالبينو",
+          "en": "Spicy Jalapeno Burger",
+          "price": 130,
+          "img": ""
+        },
+        {
+          "id": "brg9",
+          "ar": "تريبل بيف برجر",
+          "en": "Triple Beef Burger",
+          "price": 185,
+          "img": ""
+        },
+        {
+          "id": "brg10",
+          "ar": "ميني سلايدرز برجر",
+          "en": "Mini Burger Sliders",
+          "price": 130,
+          "img": ""
+        }
       ]
     },
     {
@@ -130,16 +490,76 @@
       "en": "Main Courses",
       "icon": "🍽️",
       "items": [
-        { "id": "mn1", "ar": "طاجن لحمة بالبصل", "en": "Beef Tagine with Onions", "price": 195, "img": "" },
-        { "id": "mn2", "ar": "صدور دجاج مشوية بصوص الليمون", "en": "Grilled Chicken Breast with Lemon Sauce", "price": 175, "img": "" },
-        { "id": "mn3", "ar": "ستيك لحمة بصوص الفلفل", "en": "Beef Steak with Pepper Sauce", "price": 265, "img": "" },
-        { "id": "mn4", "ar": "بامية باللحمة في الطاجن", "en": "Okra Tagine with Beef", "price": 180, "img": "" },
-        { "id": "mn5", "ar": "ملوخية بالدجاج", "en": "Molokhia with Chicken", "price": 155, "img": "" },
-        { "id": "mn6", "ar": "أرز بسمتي بالخلطة والمكسرات", "en": "Basmati Rice with Spices & Nuts", "price": 75, "img": "" },
-        { "id": "mn7", "ar": "فتة لحمة بالخل والثوم", "en": "Beef Fattah with Garlic & Vinegar", "price": 190, "img": "" },
-        { "id": "mn8", "ar": "دجاج كوردون بلو", "en": "Chicken Cordon Bleu", "price": 185, "img": "" },
-        { "id": "mn9", "ar": "بيف ستروجانوف", "en": "Beef Stroganoff", "price": 225, "img": "" },
-        { "id": "mn10", "ar": "ورقة لحمة بالخضار", "en": "Slow-Cooked Beef & Vegetables", "price": 210, "img": "" }
+        {
+          "id": "mn1",
+          "ar": "طاجن لحمة بالبصل",
+          "en": "Beef Tagine with Onions",
+          "price": 195,
+          "img": ""
+        },
+        {
+          "id": "mn2",
+          "ar": "صدور دجاج مشوية بصوص الليمون",
+          "en": "Grilled Chicken Breast with Lemon Sauce",
+          "price": 175,
+          "img": ""
+        },
+        {
+          "id": "mn3",
+          "ar": "ستيك لحمة بصوص الفلفل",
+          "en": "Beef Steak with Pepper Sauce",
+          "price": 265,
+          "img": ""
+        },
+        {
+          "id": "mn4",
+          "ar": "بامية باللحمة في الطاجن",
+          "en": "Okra Tagine with Beef",
+          "price": 180,
+          "img": ""
+        },
+        {
+          "id": "mn5",
+          "ar": "ملوخية بالدجاج",
+          "en": "Molokhia with Chicken",
+          "price": 155,
+          "img": ""
+        },
+        {
+          "id": "mn6",
+          "ar": "أرز بسمتي بالخلطة والمكسرات",
+          "en": "Basmati Rice with Spices & Nuts",
+          "price": 75,
+          "img": ""
+        },
+        {
+          "id": "mn7",
+          "ar": "فتة لحمة بالخل والثوم",
+          "en": "Beef Fattah with Garlic & Vinegar",
+          "price": 190,
+          "img": ""
+        },
+        {
+          "id": "mn8",
+          "ar": "دجاج كوردون بلو",
+          "en": "Chicken Cordon Bleu",
+          "price": 185,
+          "img": ""
+        },
+        {
+          "id": "mn9",
+          "ar": "بيف ستروجانوف",
+          "en": "Beef Stroganoff",
+          "price": 225,
+          "img": ""
+        },
+        {
+          "id": "mn10",
+          "ar": "ورقة لحمة بالخضار",
+          "en": "Slow-Cooked Beef & Vegetables",
+          "price": 210,
+          "img": ""
+        }
       ]
     },
     {
@@ -148,16 +568,76 @@
       "en": "Pasta",
       "icon": "🍝",
       "items": [
-        { "id": "pst1", "ar": "طاجن مكرونة بالبشاميل", "en": "Baked Pasta with Bechamel", "price": 115, "img": "" },
-        { "id": "pst2", "ar": "نجرسكو دجاج بالوايت صوص", "en": "Chicken Negresco in White Sauce", "price": 130, "img": "" },
-        { "id": "pst3", "ar": "مكرونة أرابياتا حارة", "en": "Spicy Penne Arrabbiata", "price": 95, "img": "" },
-        { "id": "pst4", "ar": "مكرونة ألفريدو بالفراخ", "en": "Chicken Fettuccine Alfredo", "price": 135, "img": "" },
-        { "id": "pst5", "ar": "سباجيتي بولونيز", "en": "Spaghetti Bolognese", "price": 120, "img": "" },
-        { "id": "pst6", "ar": "لازانيا باللحمة المفرومة", "en": "Beef Lasagna", "price": 135, "img": "" },
-        { "id": "pst7", "ar": "مكرونة بالسي فود", "en": "Seafood Pasta", "price": 175, "img": "" },
-        { "id": "pst8", "ar": "فيتوتشيني بالمشروم والكريمة", "en": "Mushroom Cream Fettuccine", "price": 115, "img": "" },
-        { "id": "pst9", "ar": "مكرونة بيستو بالريحان", "en": "Basil Pesto Pasta", "price": 110, "img": "" },
-        { "id": "pst10", "ar": "ماك أند تشيز", "en": "Mac and Cheese", "price": 105, "img": "" }
+        {
+          "id": "pst1",
+          "ar": "طاجن مكرونة بالبشاميل",
+          "en": "Baked Pasta with Bechamel",
+          "price": 115,
+          "img": ""
+        },
+        {
+          "id": "pst2",
+          "ar": "نجرسكو دجاج بالوايت صوص",
+          "en": "Chicken Negresco in White Sauce",
+          "price": 130,
+          "img": ""
+        },
+        {
+          "id": "pst3",
+          "ar": "مكرونة أرابياتا حارة",
+          "en": "Spicy Penne Arrabbiata",
+          "price": 95,
+          "img": ""
+        },
+        {
+          "id": "pst4",
+          "ar": "مكرونة ألفريدو بالفراخ",
+          "en": "Chicken Fettuccine Alfredo",
+          "price": 135,
+          "img": ""
+        },
+        {
+          "id": "pst5",
+          "ar": "سباجيتي بولونيز",
+          "en": "Spaghetti Bolognese",
+          "price": 120,
+          "img": ""
+        },
+        {
+          "id": "pst6",
+          "ar": "لازانيا باللحمة المفرومة",
+          "en": "Beef Lasagna",
+          "price": 135,
+          "img": ""
+        },
+        {
+          "id": "pst7",
+          "ar": "مكرونة بالسي فود",
+          "en": "Seafood Pasta",
+          "price": 175,
+          "img": ""
+        },
+        {
+          "id": "pst8",
+          "ar": "فيتوتشيني بالمشروم والكريمة",
+          "en": "Mushroom Cream Fettuccine",
+          "price": 115,
+          "img": ""
+        },
+        {
+          "id": "pst9",
+          "ar": "مكرونة بيستو بالريحان",
+          "en": "Basil Pesto Pasta",
+          "price": 110,
+          "img": ""
+        },
+        {
+          "id": "pst10",
+          "ar": "ماك أند تشيز",
+          "en": "Mac and Cheese",
+          "price": 105,
+          "img": ""
+        }
       ]
     },
     {
@@ -166,16 +646,76 @@
       "en": "Meals",
       "icon": "🍱",
       "items": [
-        { "id": "ml1", "ar": "وجبة ربع فرخة مشوية", "en": "Quarter Charcoal-Grilled Chicken Meal", "price": 125, "img": "" },
-        { "id": "ml2", "ar": "وجبة نصف فرخة مشوية", "en": "Half Charcoal-Grilled Chicken Meal", "price": 195, "img": "" },
-        { "id": "ml3", "ar": "وجبة كفتة مشوية", "en": "Grilled Kofta Meal", "price": 185, "img": "" },
-        { "id": "ml4", "ar": "وجبة شيش طاووق", "en": "Shish Tawook Meal", "price": 175, "img": "" },
-        { "id": "ml5", "ar": "وجبة ميكس جريل", "en": "Mixed Grill Meal", "price": 260, "img": "" },
-        { "id": "ml6", "ar": "وجبة كريسبي تشيكن", "en": "Crispy Chicken Meal", "price": 155, "img": "" },
-        { "id": "ml7", "ar": "وجبة بيف برجر", "en": "Beef Burger Meal", "price": 145, "img": "" },
-        { "id": "ml8", "ar": "وجبة تشيز برجر مزدوج", "en": "Double Cheeseburger Meal", "price": 180, "img": "" },
-        { "id": "ml9", "ar": "وجبة شاورما لحمة", "en": "Beef Shawarma Meal", "price": 150, "img": "" },
-        { "id": "ml10", "ar": "وجبة شاورما فراخ", "en": "Chicken Shawarma Meal", "price": 140, "img": "" }
+        {
+          "id": "ml1",
+          "ar": "وجبة ربع فرخة مشوية",
+          "en": "Quarter Charcoal-Grilled Chicken Meal",
+          "price": 125,
+          "img": ""
+        },
+        {
+          "id": "ml2",
+          "ar": "وجبة نصف فرخة مشوية",
+          "en": "Half Charcoal-Grilled Chicken Meal",
+          "price": 195,
+          "img": ""
+        },
+        {
+          "id": "ml3",
+          "ar": "وجبة كفتة مشوية",
+          "en": "Grilled Kofta Meal",
+          "price": 185,
+          "img": ""
+        },
+        {
+          "id": "ml4",
+          "ar": "وجبة شيش طاووق",
+          "en": "Shish Tawook Meal",
+          "price": 175,
+          "img": ""
+        },
+        {
+          "id": "ml5",
+          "ar": "وجبة ميكس جريل",
+          "en": "Mixed Grill Meal",
+          "price": 260,
+          "img": ""
+        },
+        {
+          "id": "ml6",
+          "ar": "وجبة كريسبي تشيكن",
+          "en": "Crispy Chicken Meal",
+          "price": 155,
+          "img": ""
+        },
+        {
+          "id": "ml7",
+          "ar": "وجبة بيف برجر",
+          "en": "Beef Burger Meal",
+          "price": 145,
+          "img": ""
+        },
+        {
+          "id": "ml8",
+          "ar": "وجبة تشيز برجر مزدوج",
+          "en": "Double Cheeseburger Meal",
+          "price": 180,
+          "img": ""
+        },
+        {
+          "id": "ml9",
+          "ar": "وجبة شاورما لحمة",
+          "en": "Beef Shawarma Meal",
+          "price": 150,
+          "img": ""
+        },
+        {
+          "id": "ml10",
+          "ar": "وجبة شاورما فراخ",
+          "en": "Chicken Shawarma Meal",
+          "price": 140,
+          "img": ""
+        }
       ]
     },
     {
@@ -184,16 +724,76 @@
       "en": "Pizza",
       "icon": "🍕",
       "items": [
-        { "id": "piz1", "ar": "بيتزا مارجريتا كلاسيك", "en": "Classic Margherita Pizza", "price": 110, "img": "" },
-        { "id": "piz2", "ar": "بيتزا بيبروني", "en": "Pepperoni Pizza", "price": 145, "img": "" },
-        { "id": "piz3", "ar": "بيتزا تشيكن رانش", "en": "Chicken Ranch Pizza", "price": 155, "img": "" },
-        { "id": "piz4", "ar": "بيتزا سوبر سوبريم", "en": "Super Supreme Pizza", "price": 165, "img": "" },
-        { "id": "piz5", "ar": "بيتزا أربعة أجبان", "en": "Four Cheese Pizza", "price": 150, "img": "" },
-        { "id": "piz6", "ar": "بيتزا فاهيتا دجاج", "en": "Chicken Fajita Pizza", "price": 155, "img": "" },
-        { "id": "piz7", "ar": "بيتزا سي فود", "en": "Seafood Pizza", "price": 195, "img": "" },
-        { "id": "piz8", "ar": "بيتزا لحمة مفرومة وبصل", "en": "Minced Beef & Onion Pizza", "price": 145, "img": "" },
-        { "id": "piz9", "ar": "بيتزا خضار طازجة", "en": "Fresh Vegetable Pizza", "price": 120, "img": "" },
-        { "id": "piz10", "ar": "بيتزا باربيكيو دجاج", "en": "BBQ Chicken Pizza", "price": 155, "img": "" }
+        {
+          "id": "piz1",
+          "ar": "بيتزا مارجريتا كلاسيك",
+          "en": "Classic Margherita Pizza",
+          "price": 110,
+          "img": ""
+        },
+        {
+          "id": "piz2",
+          "ar": "بيتزا بيبروني",
+          "en": "Pepperoni Pizza",
+          "price": 145,
+          "img": ""
+        },
+        {
+          "id": "piz3",
+          "ar": "بيتزا تشيكن رانش",
+          "en": "Chicken Ranch Pizza",
+          "price": 155,
+          "img": ""
+        },
+        {
+          "id": "piz4",
+          "ar": "بيتزا سوبر سوبريم",
+          "en": "Super Supreme Pizza",
+          "price": 165,
+          "img": ""
+        },
+        {
+          "id": "piz5",
+          "ar": "بيتزا أربعة أجبان",
+          "en": "Four Cheese Pizza",
+          "price": 150,
+          "img": ""
+        },
+        {
+          "id": "piz6",
+          "ar": "بيتزا فاهيتا دجاج",
+          "en": "Chicken Fajita Pizza",
+          "price": 155,
+          "img": ""
+        },
+        {
+          "id": "piz7",
+          "ar": "بيتزا سي فود",
+          "en": "Seafood Pizza",
+          "price": 195,
+          "img": ""
+        },
+        {
+          "id": "piz8",
+          "ar": "بيتزا لحمة مفرومة وبصل",
+          "en": "Minced Beef & Onion Pizza",
+          "price": 145,
+          "img": ""
+        },
+        {
+          "id": "piz9",
+          "ar": "بيتزا خضار طازجة",
+          "en": "Fresh Vegetable Pizza",
+          "price": 120,
+          "img": ""
+        },
+        {
+          "id": "piz10",
+          "ar": "بيتزا باربيكيو دجاج",
+          "en": "BBQ Chicken Pizza",
+          "price": 155,
+          "img": ""
+        }
       ]
     },
     {
@@ -202,16 +802,76 @@
       "en": "Fresh Juices",
       "icon": "🥤",
       "items": [
-        { "id": "juc1", "ar": "عصير برتقال فريش", "en": "Fresh Orange Juice", "price": 45, "img": "" },
-        { "id": "juc2", "ar": "عصير مانجو طبيعي", "en": "Fresh Mango Juice", "price": 55, "img": "" },
-        { "id": "juc3", "ar": "عصير ليمون بالنعناع", "en": "Mint Lemonade", "price": 45, "img": "" },
-        { "id": "juc4", "ar": "عصير فراولة طبيعي", "en": "Fresh Strawberry Juice", "price": 50, "img": "" },
-        { "id": "juc5", "ar": "عصير جوافة بالحليب", "en": "Guava with Milk Juice", "price": 50, "img": "" },
-        { "id": "juc6", "ar": "عصير رمان فريش", "en": "Fresh Pomegranate Juice", "price": 55, "img": "" },
-        { "id": "juc7", "ar": "عصير بطيخ مثلج", "en": "Iced Watermelon Juice", "price": 45, "img": "" },
-        { "id": "juc8", "ar": "عصير كيوي وأناناس", "en": "Kiwi & Pineapple Juice", "price": 65, "img": "" },
-        { "id": "juc9", "ar": "عصير أفوكادو بالعسل والمكسرات", "en": "Avocado with Honey & Nuts", "price": 80, "img": "" },
-        { "id": "juc10", "ar": "موهيتو ليمون ونعناع", "en": "Classic Mojito", "price": 55, "img": "" }
+        {
+          "id": "juc1",
+          "ar": "عصير برتقال فريش",
+          "en": "Fresh Orange Juice",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "juc2",
+          "ar": "عصير مانجو طبيعي",
+          "en": "Fresh Mango Juice",
+          "price": 55,
+          "img": ""
+        },
+        {
+          "id": "juc3",
+          "ar": "عصير ليمون بالنعناع",
+          "en": "Mint Lemonade",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "juc4",
+          "ar": "عصير فراولة طبيعي",
+          "en": "Fresh Strawberry Juice",
+          "price": 50,
+          "img": ""
+        },
+        {
+          "id": "juc5",
+          "ar": "عصير جوافة بالحليب",
+          "en": "Guava with Milk Juice",
+          "price": 50,
+          "img": ""
+        },
+        {
+          "id": "juc6",
+          "ar": "عصير رمان فريش",
+          "en": "Fresh Pomegranate Juice",
+          "price": 55,
+          "img": ""
+        },
+        {
+          "id": "juc7",
+          "ar": "عصير بطيخ مثلج",
+          "en": "Iced Watermelon Juice",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "juc8",
+          "ar": "عصير كيوي وأناناس",
+          "en": "Kiwi & Pineapple Juice",
+          "price": 65,
+          "img": ""
+        },
+        {
+          "id": "juc9",
+          "ar": "عصير أفوكادو بالعسل والمكسرات",
+          "en": "Avocado with Honey & Nuts",
+          "price": 80,
+          "img": ""
+        },
+        {
+          "id": "juc10",
+          "ar": "موهيتو ليمون ونعناع",
+          "en": "Classic Mojito",
+          "price": 55,
+          "img": ""
+        }
       ]
     },
     {
@@ -220,16 +880,76 @@
       "en": "Hot Drinks",
       "icon": "☕",
       "items": [
-        { "id": "hot1", "ar": "قهوة تركي", "en": "Turkish Coffee", "price": 30, "img": "" },
-        { "id": "hot2", "ar": "إسبريسو", "en": "Espresso", "price": 35, "img": "" },
-        { "id": "hot3", "ar": "كابتشينو", "en": "Cappuccino", "price": 45, "img": "" },
-        { "id": "hot4", "ar": "كافيه لاتيه", "en": "Cafe Latte", "price": 45, "img": "" },
-        { "id": "hot5", "ar": "موكا ساخنة", "en": "Hot Mocha", "price": 50, "img": "" },
-        { "id": "hot6", "ar": "هوت شوكليت", "en": "Hot Chocolate", "price": 50, "img": "" },
-        { "id": "hot7", "ar": "شاي أحمر", "en": "Black Tea", "price": 20, "img": "" },
-        { "id": "hot8", "ar": "شاي أخضر بالنعناع", "en": "Green Tea with Mint", "price": 25, "img": "" },
-        { "id": "hot9", "ar": "سحلب بالمكسرات", "en": "Sahlab with Nuts", "price": 45, "img": "" },
-        { "id": "hot10", "ar": "قرفة بالزنجبيل", "en": "Cinnamon with Ginger", "price": 30, "img": "" }
+        {
+          "id": "hot1",
+          "ar": "قهوة تركي",
+          "en": "Turkish Coffee",
+          "price": 30,
+          "img": ""
+        },
+        {
+          "id": "hot2",
+          "ar": "إسبريسو",
+          "en": "Espresso",
+          "price": 35,
+          "img": ""
+        },
+        {
+          "id": "hot3",
+          "ar": "كابتشينو",
+          "en": "Cappuccino",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "hot4",
+          "ar": "كافيه لاتيه",
+          "en": "Cafe Latte",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "hot5",
+          "ar": "موكا ساخنة",
+          "en": "Hot Mocha",
+          "price": 50,
+          "img": ""
+        },
+        {
+          "id": "hot6",
+          "ar": "هوت شوكليت",
+          "en": "Hot Chocolate",
+          "price": 50,
+          "img": ""
+        },
+        {
+          "id": "hot7",
+          "ar": "شاي أحمر",
+          "en": "Black Tea",
+          "price": 20,
+          "img": ""
+        },
+        {
+          "id": "hot8",
+          "ar": "شاي أخضر بالنعناع",
+          "en": "Green Tea with Mint",
+          "price": 25,
+          "img": ""
+        },
+        {
+          "id": "hot9",
+          "ar": "سحلب بالمكسرات",
+          "en": "Sahlab with Nuts",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "hot10",
+          "ar": "قرفة بالزنجبيل",
+          "en": "Cinnamon with Ginger",
+          "price": 30,
+          "img": ""
+        }
       ]
     },
     {
@@ -238,16 +958,76 @@
       "en": "Desserts",
       "icon": "🍰",
       "items": [
-        { "id": "des1", "ar": "أم علي بالمكسرات", "en": "Om Ali with Nuts", "price": 65, "img": "" },
-        { "id": "des2", "ar": "كنافة بالقشطة", "en": "Kunafa with Cream", "price": 60, "img": "" },
-        { "id": "des3", "ar": "بسبوسة باللوز", "en": "Basbousa with Almonds", "price": 55, "img": "" },
-        { "id": "des4", "ar": "رز بلبن فرن", "en": "Baked Rice Pudding", "price": 45, "img": "" },
-        { "id": "des5", "ar": "تشيز كيك فراولة", "en": "Strawberry Cheesecake", "price": 75, "img": "" },
-        { "id": "des6", "ar": "مولتن كيك شوكولاتة", "en": "Chocolate Molten Cake", "price": 80, "img": "" },
-        { "id": "des7", "ar": "براونيز شوكولاتة", "en": "Chocolate Brownies", "price": 70, "img": "" },
-        { "id": "des8", "ar": "آيس كريم فانيليا وشوكولاتة", "en": "Vanilla & Chocolate Ice Cream", "price": 55, "img": "" },
-        { "id": "des9", "ar": "كريب نوتيلا وموز", "en": "Nutella & Banana Crepe", "price": 75, "img": "" },
-        { "id": "des10", "ar": "مهلبية بالورد", "en": "Rose Mahalabia", "price": 45, "img": "" }
+        {
+          "id": "des1",
+          "ar": "أم علي بالمكسرات",
+          "en": "Om Ali with Nuts",
+          "price": 65,
+          "img": ""
+        },
+        {
+          "id": "des2",
+          "ar": "كنافة بالقشطة",
+          "en": "Kunafa with Cream",
+          "price": 60,
+          "img": ""
+        },
+        {
+          "id": "des3",
+          "ar": "بسبوسة باللوز",
+          "en": "Basbousa with Almonds",
+          "price": 55,
+          "img": ""
+        },
+        {
+          "id": "des4",
+          "ar": "رز بلبن فرن",
+          "en": "Baked Rice Pudding",
+          "price": 45,
+          "img": ""
+        },
+        {
+          "id": "des5",
+          "ar": "تشيز كيك فراولة",
+          "en": "Strawberry Cheesecake",
+          "price": 75,
+          "img": ""
+        },
+        {
+          "id": "des6",
+          "ar": "مولتن كيك شوكولاتة",
+          "en": "Chocolate Molten Cake",
+          "price": 80,
+          "img": ""
+        },
+        {
+          "id": "des7",
+          "ar": "براونيز شوكولاتة",
+          "en": "Chocolate Brownies",
+          "price": 70,
+          "img": ""
+        },
+        {
+          "id": "des8",
+          "ar": "آيس كريم فانيليا وشوكولاتة",
+          "en": "Vanilla & Chocolate Ice Cream",
+          "price": 55,
+          "img": ""
+        },
+        {
+          "id": "des9",
+          "ar": "كريب نوتيلا وموز",
+          "en": "Nutella & Banana Crepe",
+          "price": 75,
+          "img": ""
+        },
+        {
+          "id": "des10",
+          "ar": "مهلبية بالورد",
+          "en": "Rose Mahalabia",
+          "price": 45,
+          "img": ""
+        }
       ]
     }
   ]
