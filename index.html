@@ -194,6 +194,14 @@
     padding: 16px 14px;
   }
 
+  .loading-box {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
   .category-section {
     display: none;
   }
@@ -634,8 +642,8 @@
 <div class="menu-wrapper">
   <header class="menu-header">
     <div class="header-badge" id="headerBadge">✦ قائمة الطعام الرقمية ✦</div>
-    <h1 id="restaurantTitle">منيو المطعم</h1>
-    <p id="restaurantSubtitle">اختر أصنافك وأرسل طلبك مباشرة عبر واتساب</p>
+    <h1 id="restaurantTitle">جاري التحميل...</h1>
+    <p id="restaurantSubtitle">يتم الآن جلب أحدث الأصناف والأسعار</p>
     <div class="table-banner" id="tableBanner"></div>
   </header>
 
@@ -646,11 +654,12 @@
     </div>
   </div>
 
-  <nav class="categories-sticky" aria-label="أقسام المنيو">
+  <nav class="categories-sticky" aria-label="أقسام المنيو" id="categoriesSticky" style="display:none;">
     <div class="categories-track" id="categoriesTrack"></div>
   </nav>
 
   <main class="products-area" id="productsArea">
+    <div class="loading-box" id="loadingBox">جاري تحميل القائمة...</div>
     <div class="empty-search" id="emptySearch">لا توجد أصناف مطابقة لبحثك حالياً.</div>
   </main>
 </div>
@@ -714,11 +723,9 @@
 </div>
 
 <script>
-// رابط تبويب الأصناف والأقسام المنشور كـ CSV
 const SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vScwSdiI-3SR-fw5_ISz0XsLffEWDOYIAEfRUem8tozk3MQ72keCcXK-fAXZ0eE-hlQscAPEWwJsIxv/pub?output=csv";
-
-// رابط تبويب الإعدادات والألوان (settings) المنشور كـ CSV
 const SHEETS_SETTINGS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vScwSdiI-3SR-fw5_ISz0XsLffEWDOYIAEfRUem8tozk3MQ72keCcXK-fAXZ0eE-hlQscAPEWwJsIxv/pub?gid=1756193307&single=true&output=csv";
+const CACHE_KEY = "restaurant_menu_cache_v1";
 
 const FALLBACK_DATA = {
   settings: {
@@ -737,31 +744,22 @@ const FALLBACK_DATA = {
       wa: "#1E9E52"
     }
   },
-  categories: [
-    {
-      id: 'burgers',
-      ar: 'البرجر',
-      en: 'Burgers',
-      icon: '🍔',
-      items: [
-        { id: 'brg1', ar: 'كلاسيك بيف برجر', en: 'Classic Beef Burger', price: 115, img: '' },
-        { id: 'brg2', ar: 'تشيز برجر مزدوج', en: 'Double Cheeseburger', price: 155, img: '' }
-      ]
-    }
-  ]
+  categories: []
 };
 
 const urlParams = new URLSearchParams(window.location.search);
 const TABLE_NAME = (urlParams.get('table') || urlParams.get('t') || '').trim();
 
 let APP_SETTINGS = { ...FALLBACK_DATA.settings, colors: { ...FALLBACK_DATA.settings.colors } };
-let MENU_DATA = FALLBACK_DATA.categories;
+let MENU_DATA = [];
 let ITEMS_MAP = {};
 const cart = {};
 let activeCatId = '';
 
+const categoriesSticky = document.getElementById('categoriesSticky');
 const track = document.getElementById('categoriesTrack');
 const productsArea = document.getElementById('productsArea');
+const loadingBox = document.getElementById('loadingBox');
 const searchInput = document.getElementById('menuSearch');
 const emptySearch = document.getElementById('emptySearch');
 
@@ -971,16 +969,19 @@ function buildThumbHtml(item, cat) {
 }
 
 function buildMenu() {
+  loadingBox.style.display = 'none';
   track.innerHTML = '';
   productsArea.querySelectorAll('.category-section').forEach(el => el.remove());
   ITEMS_MAP = {};
 
   if (!Array.isArray(MENU_DATA) || MENU_DATA.length === 0) {
+    categoriesSticky.style.display = 'none';
     emptySearch.style.display = 'block';
     emptySearch.textContent = 'لا توجد أصناف مضافة حالياً.';
     return;
   }
 
+  categoriesSticky.style.display = 'block';
   activeCatId = MENU_DATA[0].id;
   const cur = APP_SETTINGS.currencyAr || 'ج.م';
 
@@ -1235,29 +1236,37 @@ sendWhatsappBtn.addEventListener('click', () => {
   window.open(waUrl, '_blank');
 });
 
+function readLocalCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+      return parsed;
+    }
+  } catch (e) {}
+  return null;
+}
+
+function writeLocalCache(settings, categories) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ settings, categories }));
+  } catch (e) {}
+}
+
 async function loadMenuSource() {
   initOrderMode();
 
-  try {
-    const jsonRes = await fetch(`./menu.json?v=${Date.now()}`, { cache: 'no-store' });
-    if (jsonRes.ok) {
-      const jsonData = await jsonRes.json();
-      if (jsonData && typeof jsonData === 'object') {
-        APP_SETTINGS = {
-          ...FALLBACK_DATA.settings,
-          ...(jsonData.settings || {}),
-          colors: {
-            ...FALLBACK_DATA.settings.colors,
-            ...((jsonData.settings && jsonData.settings.colors) || {})
-          }
-        };
-        if (Array.isArray(jsonData.categories) && jsonData.categories.length > 0) {
-          MENU_DATA = jsonData.categories;
-        }
-      }
-    }
-  } catch (err) {
-    console.warn('menu.json not used/available:', err);
+  const cached = readLocalCache();
+  if (cached) {
+    APP_SETTINGS = {
+      ...FALLBACK_DATA.settings,
+      ...(cached.settings || {}),
+      colors: { ...FALLBACK_DATA.settings.colors, ...((cached.settings && cached.settings.colors) || {}) }
+    };
+    MENU_DATA = cached.categories;
+    applySettings();
+    buildMenu();
   }
 
   if (SHEETS_SETTINGS_CSV_URL) {
@@ -1282,9 +1291,10 @@ async function loadMenuSource() {
       const sheetCats = csvToCategories(csvText);
       if (Array.isArray(sheetCats) && sheetCats.length > 0) {
         MENU_DATA = sheetCats;
+        writeLocalCache(APP_SETTINGS, MENU_DATA);
       }
     } catch (err) {
-      console.warn('Using fallback/menu.json data due to CSV error:', err);
+      console.warn('Using cached/fallback data due to CSV error:', err);
     }
   }
 
